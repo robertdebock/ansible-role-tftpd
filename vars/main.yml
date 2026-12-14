@@ -4,6 +4,8 @@
 _tftpd_packages:
   default:
     - tftpd
+  Archlinux:
+    - tftp-hpa
   Debian:
     - tftpd-hpa
   RedHat:
@@ -15,6 +17,7 @@ tftpd_packages: "{{ _tftpd_packages[ansible_facts['os_family']] | default(_tftpd
 
 _tftpd_service:
   default: tftp.socket
+  Archlinux: tftpd.socket
   Debian: tftpd-hpa
 
 tftpd_service: "{{ _tftpd_service[ansible_facts['os_family']] | default(_tftpd_service['default']) }}"

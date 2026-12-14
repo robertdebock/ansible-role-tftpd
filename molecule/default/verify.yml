@@ -7,12 +7,14 @@
   vars:
     _tftp_directory:
       default: &default /var/lib/tftpboot
+      Archlinux: /srv/tftp
       Debian: /srv/tftp
       Ubuntu-18: *default
       Suse: /srv/tftpboot
     tftp_directory: "{{ _tftp_directory[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_tftp_directory[ansible_facts['os_family']] | default(_tftp_directory['default'])) }}"
     _tftp_client_package:
       default: tftp
+      Archlinux: tftp-hpa
       Debian: atftp
     tftp_client_package: "{{ _tftp_client_package[ansible_facts['os_family']] | default(_tftp_client_package['default']) }}"
     _tftp_client_command:
